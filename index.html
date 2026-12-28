@@ -57,3 +57,12 @@ if(bell){
   }).observe(bell,{childList:true});
 }
 </script>
+<script>
+const oldFetch=window.fetch;
+window.fetch=(url,opt={})=>{
+  if(typeof url==='string' && url.includes('generativelanguage.googleapis.com')){
+    url=url.replace(/gemini-[^:\/]+/,'gemini-2.5-flash');
+  }
+  return oldFetch(url,opt);
+};
+</script>
