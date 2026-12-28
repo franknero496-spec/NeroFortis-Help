@@ -13,3 +13,15 @@ document.getElementById('notifyBtn').onclick=async()=>{
   }else{alert('Notification no allow');}
 };
 </script>
+<script>
+window.addEventListener('load',()=>{
+  setTimeout(()=>{
+    const box=document.querySelector('textarea[placeholder*="Type maths"],input[placeholder*="Type maths"]');
+    if(box){
+      const clean=box.cloneNode(true);
+      clean.value='';
+      box.replaceWith(clean);
+    }
+  },500);
+});
+</script>
