@@ -35,3 +35,25 @@ window.addEventListener('load',()=>{
   },true);
 });
 </script>
+<style>
+#notifyBtn{
+  width:46px !important;
+  height:46px !important;
+  padding:0 !important;
+  border-radius:50% !important;
+  font-size:22px !important;
+  bottom:auto !important;
+  top:90px !important;
+  right:15px !important;
+}
+</style>
+<script>
+const bell=document.getElementById('notifyBtn');
+if(bell){
+  bell.textContent='🔔';
+  new MutationObserver(()=>{
+    if(bell.textContent.includes('Notifications On')) bell.textContent='✅';
+    else if(bell.textContent.length>2) bell.textContent='🔔';
+  }).observe(bell,{childList:true});
+}
+</script>
