@@ -25,3 +25,13 @@ window.addEventListener('load',()=>{
   },500);
 });
 </script>
+<script>
+['input','keyup','change'].forEach(t=>{
+  document.addEventListener(t,e=>{
+    if(e.target.placeholder && e.target.placeholder.includes('Type maths')){
+      e.stopPropagation();
+      e.stopImmediatePropagation();
+    }
+  },true);
+});
+</script>
